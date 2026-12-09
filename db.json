@@ -1,0 +1,194 @@
+[
+    {
+        "id": 1,
+        "nome": "Caio Dias",
+        "cpf": "142.412.325-32",
+        "rg": "32.412.312-3",
+        "data_nascimento": "2000-05-12",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 2,
+        "nome": "Mariana Souza",
+        "cpf": "213.564.789-01",
+        "rg": "45.123.987-6",
+        "data_nascimento": "1992-03-08",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 3,
+        "nome": "Lucas Ferreira",
+        "cpf": "098.765.432-10",
+        "rg": "12.345.678-9",
+        "data_nascimento": "1988-11-20",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 4,
+        "nome": "Beatriz Lima",
+        "cpf": "321.987.654-32",
+        "rg": "22.334.556-7",
+        "data_nascimento": "1995-07-03",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 5,
+        "nome": "Rafael Oliveira",
+        "cpf": "456.123.789-45",
+        "rg": "33.221.110-2",
+        "data_nascimento": "1985-01-15",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 6,
+        "nome": "Ana Paula Rocha",
+        "cpf": "567.234.891-56",
+        "rg": "44.332.221-3",
+        "data_nascimento": "1990-09-27",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 7,
+        "nome": "Pedro Henrique",
+        "cpf": "678.345.912-67",
+        "rg": "55.443.332-4",
+        "data_nascimento": "1998-12-02",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 8,
+        "nome": "Camila Martins",
+        "cpf": "789.456.023-78",
+        "rg": "66.554.443-5",
+        "data_nascimento": "1993-04-18",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 9,
+        "nome": "Gustavo Almeida",
+        "cpf": "890.567.134-89",
+        "rg": "77.665.554-6",
+        "data_nascimento": "1982-08-30",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 10,
+        "nome": "Juliana Cardoso",
+        "cpf": "901.678.245-90",
+        "rg": "88.776.665-7",
+        "data_nascimento": "1996-02-11",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 11,
+        "nome": "Thiago Santos",
+        "cpf": "112.233.344-55",
+        "rg": "99.887.776-8",
+        "data_nascimento": "1989-06-24",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 12,
+        "nome": "Larissa Pinto",
+        "cpf": "223.344.455-66",
+        "rg": "11.998.887-9",
+        "data_nascimento": "1994-10-05",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 13,
+        "nome": "Bruno Gomes",
+        "cpf": "334.455.566-77",
+        "rg": "22.109.998-0",
+        "data_nascimento": "1991-01-29",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 14,
+        "nome": "Sofia Ribeiro",
+        "cpf": "445.566.677-88",
+        "rg": "33.210.109-1",
+        "data_nascimento": "1987-05-14",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 15,
+        "nome": "Felipe Costa",
+        "cpf": "556.677.788-99",
+        "rg": "44.321.210-2",
+        "data_nascimento": "1999-03-21",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 16,
+        "nome": "Natália Dias",
+        "cpf": "667.788.899-00",
+        "rg": "55.432.321-3",
+        "data_nascimento": "1997-07-07",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 17,
+        "nome": "Diego Nunes",
+        "cpf": "778.899.900-11",
+        "rg": "66.543.432-4",
+        "data_nascimento": "1986-11-11",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 18,
+        "nome": "Patrícia Melo",
+        "cpf": "889.900.011-22",
+        "rg": "77.654.543-5",
+        "data_nascimento": "1990-12-19",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 19,
+        "nome": "Marcelo Barros",
+        "cpf": "990.011.122-33",
+        "rg": "88.765.654-6",
+        "data_nascimento": "1984-09-02",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 20,
+        "nome": "Aline Fernandes",
+        "cpf": "101.122.233-44",
+        "rg": "99.876.765-7",
+        "data_nascimento": "1992-04-26",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 21,
+        "nome": "Renato Ribeiro",
+        "cpf": "212.233.344-55",
+        "rg": "10.987.876-8",
+        "data_nascimento": "1983-02-17",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 22,
+        "nome": "Isabela Castro",
+        "cpf": "323.344.455-66",
+        "rg": "21.098.987-9",
+        "data_nascimento": "1995-08-09",
+        "sexo": "Feminino"
+    },
+    {
+        "id": 23,
+        "nome": "Vitor Lopes",
+        "cpf": "434.455.566-77",
+        "rg": "32.109.098-0",
+        "data_nascimento": "1998-05-31",
+        "sexo": "Masculino"
+    },
+    {
+        "id": 24,
+        "nome": "Larissa Moreira",
+        "cpf": "545.566.677-88",
+        "rg": "43.210.109-1",
+        "data_nascimento": "1991-11-23",
+        "sexo": "Feminino"
+    }
+]

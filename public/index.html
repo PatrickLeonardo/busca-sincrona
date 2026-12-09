@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busca Síncrona</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="workspace">
+        <header class="brand">
+            <span class="brand-mark" aria-hidden="true">B.</span>
+            BUFFET FRANCA
+        </header>
+
+        <section class="search-panel" aria-labelledby="page-title">
+            <p class="eyebrow">DIRETÓRIO DE FUNCIONÁRIOS</p>
+            <h1 id="page-title">Busca <em>Síncrona</em></h1>
+            <p class="intro">Encontre quem você procura, sem complicação.</p>
+
+            <label for="search-input">Nome do funcionário</label>
+            <div class="search-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input type="search" id="search-input"
+                    placeholder="Digite um nome para buscar..."
+                    autocomplete="off" aria-controls="query-builder-results">
+                <button type="button" id="clear-search"
+                    aria-label="Limpar busca" hidden>×</button>
+            </div>
+
+            <div class="results-heading">
+                <span>Funcionários</span>
+                <span id="result-count" aria-live="polite">Carregando…</span>
+            </div>
+            <div id="search-suggestions-container" aria-busy="true">
+                <ul id="query-builder-results" aria-label="Funcionários encontrados"></ul>
+                <p id="search-status" role="status">Carregando funcionários…</p>
+                <button type="button" id="retry" hidden>Tentar novamente</button>
+            </div>
+            <p class="hint">↳ Clique em um funcionário para ver seus dados.</p>
+        </section>
+
+        <footer>Buffet Franca · Pessoas em primeiro lugar</footer>
+    </main>
+
+    <dialog id="employee-modal" aria-labelledby="modal-title"
+        aria-describedby="modal-description">
+        <div class="modal-header">
+            <span class="eyebrow">PERFIL DO FUNCIONÁRIO</span>
+            <button type="button" id="close-modal"
+                aria-label="Fechar detalhes" autofocus>×</button>
+        </div>
+        <div class="profile">
+            <span id="modal-avatar" class="avatar" aria-hidden="true"></span>
+            <div>
+                <h2 id="modal-title"></h2>
+                <p id="modal-description">Informações cadastrais</p>
+            </div>
+        </div>
+
+        <dl class="details">
+            <div class="detail full">
+                <dt>Nome completo</dt>
+                <dd>
+                    <span id="detail-name"></span>
+                    <button type="button" class="copy-button"
+                        data-copy="detail-name" data-label="Nome completo"
+                        aria-label="Copiar nome completo" title="Copiar nome completo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                    </button>
+                </dd>
+            </div>
+
+            <div class="detail">
+                <dt>CPF</dt>
+                <dd>
+                    <span id="detail-cpf"></span>
+                    <button type="button" class="copy-button"
+                        data-copy="detail-cpf" data-label="CPF"
+                        aria-label="Copiar cpf" title="Copiar cpf">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                    </button>
+                </dd>
+            </div>
+
+            <div class="detail">
+                <dt>RG</dt>
+                <dd>
+                    <span id="detail-rg"></span>
+                    <button type="button" class="copy-button"
+                        data-copy="detail-rg" data-label="RG"
+                        aria-label="Copiar rg" title="Copiar rg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                    </button>
+                </dd>
+            </div>
+
+            <div class="detail">
+                <dt>Data de nascimento</dt>
+                <dd>
+                    <span id="detail-birth"></span>
+                    <button type="button" class="copy-button"
+                        data-copy="detail-birth" data-label="Data de nascimento"
+                        aria-label="Copiar data de nascimento" title="Copiar data de nascimento">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                    </button>
+                </dd>
+            </div>
+
+            <div class="detail">
+                <dt>Sexo</dt>
+                <dd>
+                    <span id="detail-sex"></span>
+                </dd>
+            </div>
+        </dl>
+
+        <p class="privacy-note">Dados pessoais · Consulte apenas quando necessário.</p>
+        <p id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="done-modal" class="primary">Fechar detalhes</button>
+    </dialog>
+
+    <script>
+        // Elementos da interface e estado da aplicação.
+        const getElement = id => document.getElementById(id);
+        const input = getElement('search-input');
+        const list = getElement('query-builder-results');
+        const status = getElement('search-status');
+        const count = getElement('result-count');
+        const container = getElement('search-suggestions-container');
+        const clear = getElement('clear-search');
+        const retry = getElement('retry');
+        const modal = getElement('employee-modal');
+        const copyStatus = getElement('copy-status');
+        const copyButtons = [...document.querySelectorAll('[data-copy]')];
+        const resetTimers = new Map();
+
+        let funcionarios = [];
+        let loading = true;
+        let failed = false;
+        let trigger = null;
+        let profileVersion = 0;
+        let messageTimer;
+
+        const copyIcon = copyButtons[0].innerHTML;
+        const copiedIcon = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"></path>
+            </svg>
+        `;
+
+        // Formatação dos dados recebidos da API.
+        function normalize(value) {
+            return String(value)
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLocaleLowerCase('pt-BR')
+                .trim();
+        }
+
+        function display(value) {
+            if (value == null || String(value).trim() === '') {
+                return 'Não informado';
+            }
+
+            return String(value);
+        }
+
+        function initials(name) {
+            return String(name || '')
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part[0] || '')
+                .join('')
+                .toLocaleUpperCase('pt-BR');
+        }
+
+        function formatCpf(value) {
+            const raw = display(value);
+            const digits = raw.replace(/\D/g, '');
+
+            if (digits.length !== 11) return raw;
+
+            return digits.replace(
+                /(\d{3})(\d{3})(\d{3})(\d{2})/,
+                '$1.$2.$3-$4'
+            );
+        }
+
+        function formatBirth(value) {
+            const raw = display(value);
+            const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T| )/);
+
+            return match ? `${match[3]}/${match[2]}/${match[1]}` : raw;
+        }
+
+        function formatSex(value) {
+            const raw = display(value);
+            const labels = {
+                m: 'Masculino',
+                f: 'Feminino',
+                masculino: 'Masculino',
+                feminino: 'Feminino'
+            };
+
+            return labels[normalize(raw)] || raw;
+        }
+
+        // Janela de informações pessoais.
+        function openDetails(employee, button) {
+            profileVersion++;
+            trigger = button;
+
+            getElement('modal-title').textContent = display(employee.nome);
+            getElement('modal-avatar').textContent = initials(employee.nome);
+            getElement('detail-name').textContent = display(employee.nome);
+            getElement('detail-cpf').textContent = formatCpf(employee.cpf);
+            getElement('detail-rg').textContent = display(employee.rg);
+            getElement('detail-birth').textContent = formatBirth(employee.data_nascimento);
+            getElement('detail-sex').textContent = formatSex(employee.sexo);
+
+            resetCopy();
+            modal.showModal();
+            document.body.classList.add('modal-open');
+        }
+
+        getElement('close-modal').addEventListener('click', () => modal.close());
+        getElement('done-modal').addEventListener('click', () => modal.close());
+
+        modal.addEventListener('click', event => {
+            const rect = modal.getBoundingClientRect();
+            const outside = event.clientX < rect.left
+                || event.clientX > rect.right
+                || event.clientY < rect.top
+                || event.clientY > rect.bottom;
+
+            if (event.target === modal && outside) modal.close();
+        });
+
+        modal.addEventListener('close', () => {
+            profileVersion++;
+            document.body.classList.remove('modal-open');
+
+            const ids = [
+                'modal-title', 'modal-avatar', 'detail-name',
+                'detail-cpf', 'detail-rg', 'detail-birth', 'detail-sex'
+            ];
+
+            ids.forEach(id => getElement(id).textContent = '');
+            resetCopy();
+
+            if (trigger && trigger.isConnected) {
+                trigger.focus();
+            } else {
+                input.focus();
+            }
+        });
+
+        // Cópia dos campos e feedback visual.
+        function setCopyIcon(button, copied = false) {
+            button.innerHTML = copied ? copiedIcon : copyIcon;
+            button.classList.toggle('copied', copied);
+            button.title = copied
+                ? 'Copiado!'
+                : `Copiar ${button.dataset.label.toLocaleLowerCase('pt-BR')}`;
+        }
+
+        function resetCopy() {
+            clearTimeout(messageTimer);
+            copyStatus.textContent = '';
+
+            copyButtons.forEach(button => {
+                clearTimeout(resetTimers.get(button));
+                setCopyIcon(button);
+
+                const value = getElement(button.dataset.copy).textContent.trim();
+                button.disabled = !value || value === 'Não informado';
+            });
+
+            resetTimers.clear();
+        }
+
+        function announce(message) {
+            clearTimeout(messageTimer);
+            copyStatus.textContent = message;
+            messageTimer = setTimeout(() => {
+                copyStatus.textContent = '';
+            }, 3500);
+        }
+
+        async function copyText(text, version) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                } catch (_) {
+                    // Tenta a alternativa abaixo se a API de cópia falhar.
+                }
+            }
+
+            if (!modal.open || version !== profileVersion) {
+                throw new Error('Perfil fechado');
+            }
+
+            const previousFocus = document.activeElement;
+            const field = document.createElement('textarea');
+            field.value = text;
+            field.className = 'copy-fallback';
+            field.setAttribute('aria-label', 'Texto para copiar');
+            modal.append(field);
+            field.focus();
+            field.select();
+            field.setSelectionRange(0, field.value.length);
+
+            let success = false;
+
+            try {
+                success = document.execCommand('copy');
+            } finally {
+                field.remove();
+
+                if (previousFocus && previousFocus.isConnected) {
+                    previousFocus.focus();
+                }
+            }
+
+            if (!success) throw new Error('Cópia indisponível');
+        }
+
+        copyButtons.forEach(button => {
+            button.addEventListener('click', async () => {
+                const text = getElement(button.dataset.copy).textContent.trim();
+                const version = profileVersion;
+
+                if (!text || text === 'Não informado') return;
+                button.disabled = true;
+
+                try {
+                    await copyText(text, version);
+                    if (!modal.open || version !== profileVersion) return;
+
+                    setCopyIcon(button, true);
+                    announce(`${button.dataset.label}: texto copiado.`);
+                    clearTimeout(resetTimers.get(button));
+                    resetTimers.set(button, setTimeout(() => {
+                        setCopyIcon(button);
+                    }, 2200));
+                } catch (_) {
+                    if (modal.open && version === profileVersion) {
+                        announce('Não foi possível copiar. Selecione o texto e copie manualmente.');
+                    }
+                } finally {
+                    if (version === profileVersion) button.disabled = false;
+                }
+            });
+        });
+
+        // Filtragem e criação da lista de funcionários.
+        function render() {
+            list.replaceChildren();
+            clear.hidden = !input.value;
+            if (loading || failed) return;
+
+            const query = normalize(input.value);
+            const matches = funcionarios.filter(employee => {
+                return employee
+                    && typeof employee.nome === 'string'
+                    && normalize(employee.nome).includes(query);
+            });
+
+            count.textContent = `${matches.length} ${matches.length === 1 ? 'encontrado' : 'encontrados'}`;
+            status.hidden = matches.length > 0;
+            status.textContent = query
+                ? 'Nenhum funcionário encontrado. Tente outro nome.'
+                : 'Nenhum funcionário cadastrado.';
+
+            matches.forEach(employee => {
+                const row = document.createElement('li');
+                const button = document.createElement('button');
+                const avatar = document.createElement('span');
+                const name = document.createElement('span');
+                const arrow = document.createElement('span');
+
+                button.type = 'button';
+                button.className = 'employee-button';
+                button.setAttribute('aria-haspopup', 'dialog');
+                button.setAttribute('aria-label', `Ver dados de ${employee.nome}`);
+
+                avatar.className = 'avatar';
+                avatar.textContent = initials(employee.nome);
+                avatar.setAttribute('aria-hidden', 'true');
+
+                name.className = 'employee-name';
+                name.textContent = employee.nome;
+
+                arrow.className = 'arrow';
+                arrow.textContent = '↗';
+                arrow.setAttribute('aria-hidden', 'true');
+
+                button.append(avatar, name, arrow);
+                button.addEventListener('click', () => openDetails(employee, button));
+                row.append(button);
+                list.append(row);
+            });
+        }
+
+        // Carregamento dos dados da API local.
+        async function loadEmployees() {
+            loading = true;
+            failed = false;
+            retry.hidden = true;
+            list.replaceChildren();
+            status.hidden = false;
+            status.textContent = 'Carregando funcionários…';
+            count.textContent = 'Carregando…';
+            container.setAttribute('aria-busy', 'true');
+
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
+
+            try {
+                const response = await fetch('https://busca-sincrona.vercel.app/funcionarios', {
+                    signal: controller.signal
+                });
+
+                if (!response.ok) throw new Error('Falha na API');
+
+                const data = await response.json();
+                if (!Array.isArray(data)) throw new Error('Formato inesperado');
+
+                funcionarios = data;
+            } catch (error) {
+                failed = true;
+                status.textContent = 'Não foi possível carregar os funcionários. Verifique o servidor.';
+                count.textContent = 'Conexão indisponível';
+                retry.hidden = false;
+                console.error(error);
+            } finally {
+                clearTimeout(timeout);
+                loading = false;
+                container.setAttribute('aria-busy', 'false');
+                render();
+            }
+        }
+
+        // Eventos da busca e inicialização.
+        input.addEventListener('input', render);
+
+        clear.addEventListener('click', () => {
+            input.value = '';
+            render();
+            input.focus();
+        });
+
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                input.value = '';
+                render();
+            }
+        });
+
+        retry.addEventListener('click', loadEmployees);
+        loadEmployees();
+    </script>
+</body>
+</html>
